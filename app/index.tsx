@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Text, View } from "react-native";
 import React, {  useState } from "react";
+import PokemonCard from "./components/PokemonCard";
 
 export default function Index() {
   const [results, setResults] = useState <any[]> ([]);
@@ -26,7 +27,7 @@ export default function Index() {
    
     <View>
       {results.map((pokemon)=>(
-        <Text key={pokemon.name}>{pokemon.name}</Text>
+        <PokemonCard key={pokemon.name} name={pokemon.name} url={pokemon.url} /> 
       ))}
     </View>
   );
